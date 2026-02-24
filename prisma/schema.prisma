@@ -1,0 +1,90 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AccountType {
+  DEMO
+  REAL
+}
+
+enum TradeSide {
+  BUY
+  SELL
+}
+
+enum SessionType {
+  OSIYO
+  LONDON
+  NYUYORK
+}
+
+model User {
+  id        String    @id @default(cuid())
+  email     String    @unique
+  name      String?
+  image     String?
+  accounts  Account[]
+  trades    Trade[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Account {
+  id               String      @id @default(cuid())
+  user             User        @relation(fields: [userId], references: [id])
+  userId           String
+  nomi             String
+  turi             AccountType
+  boshlangichBalans Decimal
+  valyuta          String
+  leverage         Int?
+  izoh             String?
+  trades           Trade[]
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+}
+
+model Trade {
+  id              String      @id @default(cuid())
+  user            User        @relation(fields: [userId], references: [id])
+  userId          String
+  account         Account     @relation(fields: [accountId], references: [id])
+  accountId       String
+
+  sana            DateTime
+  instrument      String
+  tomon           TradeSide
+  lotHajmi        Decimal
+  entryNarx       Decimal
+  stopLoss        Decimal?
+  takeProfit      Decimal?
+  exitNarx        Decimal?
+  komissiya       Decimal?
+  swap            Decimal?
+
+  riskMiqdori     Decimal?
+  mukofotMiqdori  Decimal?
+  rrNisbat        Decimal?
+  foydaZararUsd   Decimal?
+  foydaZararFoiz  Decimal?
+  yutdi           Boolean?
+
+  strategiyaNomi  String?
+  timeframe       String?
+  sessiya         SessionType?
+
+  savdoOldiHolat  String?
+  savdoKeyinHolat String?
+  xatoBelgilash   Boolean      @default(false)
+  screenshotUrl   String?
+  izoh            String?
+
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+}
+
